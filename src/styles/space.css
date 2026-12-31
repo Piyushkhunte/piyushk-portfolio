@@ -1,0 +1,311 @@
+/* The opening and the navigation over it always share the same dark sky. */
+header.over-space,
+.hero {
+  --paper: #060a0f;
+  --ink: #f8fafc;
+  --blue: #8ac4ff;
+  --secondary: #c2c9d4;
+  --soft: #ffffff14;
+  --line: #ffffff21;
+  color: var(--ink);
+}
+header.over-space {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: #05090e;
+  border-color: transparent;
+}
+header.over-space nav.open {
+  background: #090e15;
+}
+header.over-space .button.dark {
+  color: #0b1119;
+  background: #f5f7fb;
+}
+header.over-space #motion {
+  background: #ffffff13;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: max(538px, calc(100svh - var(--header)));
+  background:
+    radial-gradient(ellipse at 50% 42%, #010204 5%, #03070a 54%, transparent 90%),
+    linear-gradient(#05090e, #080e15 72%, #0a131e);
+  text-align: center;
+}
+#stars,
+.orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#stars {
+  pointer-events: none;
+}
+.orbit {
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  user-select: none;
+}
+.orbit:active {
+  cursor: grabbing;
+}
+.orbit:focus-visible {
+  outline-offset: -5px;
+}
+.paused .orbit {
+  cursor: default;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.hero h1 {
+  pointer-events: none;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(87%, 1510px);
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(54px, 6.85vw, 124px);
+  font-weight: 500;
+  letter-spacing: -0.066em;
+  line-height: 1.12;
+  text-shadow: 0 0 35px #02070d80;
+}
+.intro {
+  position: absolute;
+  bottom: clamp(86px, 11svh, 145px);
+  width: max-content;
+  max-width: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.identity,
+.location {
+  display: flex;
+  align-items: center;
+}
+.identity {
+  gap: 16px;
+}
+.role {
+  font-weight: 520;
+  font-size: clamp(20px, 1.65vw, 28px);
+  letter-spacing: -0.036em;
+}
+.location {
+  gap: 5px;
+  color: #c0cad7;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+.location::before {
+  content: '';
+  height: 17px;
+  width: 1px;
+  margin-right: 10px;
+  background: #ffffff4a;
+}
+.buttons {
+  gap: 13px;
+  margin-top: 21px;
+}
+.hero .button {
+  min-height: 49px;
+  font-size: 15px;
+  padding: 0 23px;
+}
+.hero .primary {
+  background: #f5f7fa;
+  color: #070e15;
+  box-shadow: 0 0 22px #9ce4ff0b;
+}
+.hero .primary:hover {
+  background: white;
+  box-shadow: 0 6px 27px #a1d4ff30;
+}
+.hero .outline {
+  border-color: #ffffff4d;
+  background: #ffffff09;
+  backdrop-filter: none;
+}
+.hero .outline:hover {
+  background: #ffffff17;
+}
+.space-footer {
+  position: absolute;
+  bottom: clamp(14px, 2.6svh, 38px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(88%, 1530px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.space-footer .socials {
+  margin: 0 0 0 -10px;
+  gap: 3px;
+}
+.space-footer a,
+.space-footer button {
+  pointer-events: auto;
+}
+.space-footer .socials a {
+  color: #c3cbd6;
+}
+.space-footer .socials a:hover {
+  color: white;
+}
+.space-footer .socials svg {
+  width: 19px;
+  height: 19px;
+}
+.space-footer .socials a:nth-child(2) svg {
+  width: 17px;
+}
+.scroll {
+  position: absolute;
+  left: 50%;
+  margin-left: -21px;
+  color: var(--secondary);
+  padding: 9px;
+  display: grid;
+  place-items: center;
+}
+.scroll:hover {
+  transform: translateY(3px);
+  color: white;
+}
+#replay {
+  background: #ffffff1c;
+  border-radius: 50%;
+  height: 44px;
+  width: 44px;
+  display: grid;
+  place-items: center;
+}
+#replay:hover {
+  background: #ffffff30;
+  transform: rotate(-35deg);
+}
+:root:not(.js-enabled) :is(#replay, .orbit) {
+  display: none;
+}
+@media (min-width: 761px) and (max-height: 760px) {
+  .intro {
+    bottom: 76px;
+  }
+  .buttons {
+    margin-top: 14px;
+  }
+  .hero .button {
+    min-height: 46px;
+  }
+  .space-footer {
+    bottom: 14px;
+  }
+  .hero h1 {
+    top: 38%;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    height: max(510px, calc(100svh - var(--header)));
+  }
+  .hero h1 {
+    top: auto;
+    bottom: clamp(185px, 22.8svh, 274px);
+    width: 100%;
+    justify-content: center;
+    gap: 0.22em;
+    font-size: clamp(40px, 11.3vw, 68px);
+    font-weight: 550;
+    letter-spacing: -0.06em;
+  }
+  .intro {
+    bottom: clamp(83px, 12svh, 165px);
+  }
+  .identity {
+    gap: 11px;
+  }
+  .role {
+    font-size: clamp(16px, 4.5vw, 21px);
+  }
+  .location {
+    font-size: 14px;
+  }
+  .location::before {
+    margin-right: 5px;
+    height: 14px;
+  }
+  .buttons {
+    margin-top: 20px;
+    gap: 10px;
+  }
+  .hero .button {
+    font-size: clamp(13px, 3.65vw, 15px);
+    gap: 6px;
+    min-height: 45px;
+    padding: 0 4.4vw;
+  }
+  .space-footer {
+    width: 89%;
+    bottom: 15px;
+  }
+  .space-footer .socials {
+    gap: 0;
+  }
+  .space-footer .socials a {
+    width: 36px;
+  }
+  .space-footer .scroll {
+    position: static;
+    margin-left: auto;
+    margin-right: 14px;
+  }
+  #replay {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (max-width: 365px) {
+  .hero .button {
+    padding: 0 3vw;
+  }
+  .space-footer .socials a {
+    width: 33px;
+  }
+}
+@media (forced-colors: active) {
+  .hero .button {
+    border: 1px solid ButtonText;
+  }
+}
+
+.still {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: min(48vw, 74svh);
+  transform: translate(-50%, -42%);
+}
+@media (max-width: 760px) {
+  .still {
+    top: 32%;
+    width: min(99vw, 61svh);
+  }
+}

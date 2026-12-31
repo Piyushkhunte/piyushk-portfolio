@@ -1,0 +1,29 @@
+---
+import Tech from './Tech.astro';
+import { skills } from '../content';
+const groups = skills.slice(0, -1);
+const topics = groups.flatMap(([group, names]) =>
+  names.split(', ').map((name) => ({ group, name })),
+);
+---
+
+<div class="skill-filters" role="group" aria-label="Filter technical skills">
+  {['All', ...groups.map((row) => row[0])].map((category, i) => (
+    <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-group={category}>
+      {category}
+    </button>
+  ))}
+</div>
+<ul class="catalog" aria-label="Technologies">
+  {topics.map(({ group, name }) => (
+    <li data-skill={group}>
+      <span class="app-icon">
+        <Tech name={name} />
+      </span>
+      {name}
+    </li>
+  ))}
+</ul>
+<p class="foundation">
+  <strong>Fundamentals</strong> {skills[skills.length - 1][1]}.
+</p>

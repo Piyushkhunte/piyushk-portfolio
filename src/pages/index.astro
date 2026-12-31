@@ -1,0 +1,280 @@
+---
+import {
+  ArrowUp,
+  ArrowUpRight,
+  ArrowRight,
+  ArrowLeft,
+  Download,
+  Moon,
+  Sun,
+  Menu,
+  X,
+  Copy,
+  Phone,
+  Play,
+  Pause,
+} from '@lucide/astro';
+import Skills from '../components/Skills.astro';
+import Hero from '../components/Hero.astro';
+import Projects from '../components/Projects.astro';
+import Socials from '../components/Socials.astro';
+import { contact, resumePath, education, certificates, activities } from '../content';
+import '../styles/site.css';
+import '../styles/motion.css';
+import '../styles/space.css';
+const nav = ['Home', 'About', 'Projects', 'Skills', 'Activities', 'Contact'];
+const title = 'Piyush Khunte — Full Stack Developer in Pune';
+const description =
+  'Full stack developer based in Pune, India. Explore my work with Next.js, TypeScript, Supabase and AI, including Treel Mobility and Krishi-Mitra.';
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const origin = process.env.PORTFOLIO_URL || (host ? 'https://' + host : '');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta
+      property="og:image"
+      content={origin ? new URL('/social.png', origin).href : '/social.png'}
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    {origin && <link rel="canonical" href={origin} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      document.documentElement.classList.add('js-enabled');
+      try {
+        if (localStorage.getItem('pk-theme') === 'dark')
+          document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#content">
+      Skip to content
+    </a>
+    <header class="over-space">
+      <div class="bar wrap">
+        <a href="#home" class="logo" aria-label="PK. Piyush Khunte home">
+          PK<span>.</span>
+        </a>
+        <nav id="nav" aria-label="Main">
+          {nav.map((item, i) => (
+            <a href={'#' + item.toLowerCase()} aria-current={i === 0 ? 'location' : undefined}>
+              {item}
+            </a>
+          ))}
+          <button class="all-mobile" data-show-projects>
+            See All Projects <ArrowRight size={17} />
+          </button>
+        </nav>
+        <div class="controls">
+          <button id="motion" aria-label="Pause animation" title="Pause animation">
+            <Pause size={17} fill="currentColor" />
+            <Play size={17} fill="currentColor" />
+          </button>
+          <button id="theme" aria-label="Toggle dark mode" aria-pressed="false">
+            <Moon size={20} />
+            <Sun size={21} />
+          </button>
+          <a
+            class="button dark"
+            href={resumePath}
+            download="Piyush_Khunte_Resume.pdf"
+            aria-label="Download Resume"
+          >
+            Resume <Download size={15} strokeWidth={2.2} />
+          </a>
+          <button
+            class="menu"
+            aria-label="Toggle navigation"
+            aria-controls="nav"
+            aria-expanded="false"
+          >
+            <Menu />
+            <X />
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="content">
+      <Hero />
+      <section class="block" id="about">
+        <div class="wrap about-grid">
+          <div class="portrait">
+            <img
+              src="/images/portrait.webp"
+              width="880"
+              height="1173"
+              alt="Piyush Khunte"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <h2>
+              About me<span>.</span>
+            </h2>
+            <p class="lead">
+              I’m a full stack developer from Pune. I work on both sides of a web app, from the
+              interface a customer sees to the APIs and databases behind it.
+            </p>
+            <div class="experience">
+              <p class="tag">August 2026 — Present</p>
+              <h3>Magicworks IT Solutions</h3>
+              <p class="job">AI Native Web Developer Intern</p>
+              <p>
+                I built the Treel Mobility website for a JK Tyre company. I worked with client
+                stakeholders on the storefront, payment flow, shipment tracking and admin dashboard.
+              </p>
+              <dl class="stats">
+                <div>
+                  <dt>Pages</dt>
+                  <dd>180+</dd>
+                </div>
+                <div>
+                  <dt>REST APIs</dt>
+                  <dd>35+</dd>
+                </div>
+                <div>
+                  <dt>Admin modules</dt>
+                  <dd>15+</dd>
+                </div>
+              </dl>
+            </div>
+            <a class="link" href={resumePath} download="Piyush_Khunte_Resume.pdf">
+              Download Resume <Download size={17} />
+            </a>
+          </div>
+        </div>
+      </section>
+      <div class="marquee" aria-hidden="true">
+        <div class="track">
+          {[0, 1].map(() => (
+            <div>
+              {Array.from({ length: 12 }).map(() => (
+                <span>
+                  Hey everyone <ArrowRight size={29} strokeWidth={1.8} />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <Projects />
+      <section id="skills" class="block">
+        <div class="wrap">
+          <h2>
+            Technical skills<span>.</span>
+          </h2>
+          <Skills />
+          <div class="learning">
+            <div>
+              <h2>
+                Education<span>.</span>
+              </h2>
+              {education.map(([time, title, school, grade]) => (
+                <article>
+                  <p class="tag">
+                    {time} · {grade}
+                  </p>
+                  <h3>{title}</h3>
+                  <p>{school}</p>
+                </article>
+              ))}
+            </div>
+            <div class="certs">
+              <h2>
+                Certifications<span>.</span>
+              </h2>
+              {certificates.map(([title, url]) => (
+                <a href={url} target="_blank" rel="noopener noreferrer">
+                  {title}
+                  <ArrowUpRight size={20} />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="activities" class="block soft">
+        <div class="wrap">
+          <div class="heading">
+            <h2>
+              Activities<span>.</span>
+            </h2>
+            <button class="link expansion" aria-controls="events" aria-expanded="false">
+              <span>
+                See All Activities <ArrowRight size={18} />
+              </span>
+              <span>
+                <ArrowLeft size={18} /> Back
+              </span>
+            </button>
+          </div>
+          <div class="events-grid">
+            <img
+              src="/images/techathon.webp"
+              loading="lazy"
+              width="920"
+              height="690"
+              alt="Our team at the national Techathon"
+            />
+            <div id="events">
+              {activities.map((event, i) => (
+                <article data-extra={i > 1 ? '' : undefined}>
+                  <p class="tag">{event.tag}</p>
+                  <h3>{event.title}</h3>
+                  <p>{event.body}</p>
+                  <a class="link" href={event.url} target="_blank" rel="noopener noreferrer">
+                    {event.label}
+                    <ArrowUpRight size={16} />
+                  </a>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="contact" class="block">
+        <div class="wrap">
+          <img
+            class="contact-avatar"
+            src="/images/avatar.webp"
+            alt=""
+            width="156"
+            height="156"
+            loading="lazy"
+          />
+          <h2>
+            Let's connect<span>.</span>
+          </h2>
+          <div class="email-row">
+            <a href={'mailto:' + contact.email}>{contact.email}</a>
+            <button id="copy" aria-label="Copy email address" title="Copy email">
+              <Copy size={19} />
+            </button>
+            <span role="status" id="status"></span>
+          </div>
+          <a class="phone" href={'tel:' + contact.phone.replaceAll(' ', '')}>
+            <Phone size={17} />
+            {contact.phone}
+          </a>
+          <Socials />
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <p>© {new Date().getFullYear()} Piyush Khunte</p>
+      <a href="#home">
+        Back to top <ArrowUp size={16} />
+      </a>
+    </footer>
+    <script src="../interactions.ts"></script>
+  </body>
+</html>

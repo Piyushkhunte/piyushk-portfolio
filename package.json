@@ -1,0 +1,22 @@
+{
+  "name": "piyush-khunte-portfolio",
+  "type": "module",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "offline": "npm run build && node scripts/preview.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "6.0.2",
+    "@lucide/astro": "1.97.0",
+    "astro": "7.5.5",
+    "pdf-lib": "1.17.1",
+    "simple-icons": "16.42.0"
+  }
+}

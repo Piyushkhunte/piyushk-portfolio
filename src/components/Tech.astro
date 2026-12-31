@@ -1,0 +1,45 @@
+---
+import icons from '../icons.json';
+interface Props {
+  name: string;
+  label?: boolean;
+}
+const { name, label = false } = Astro.props;
+const slug = (icons as Record<string, string>)[name];
+---
+
+{slug && (
+  <img
+    class:list={[
+      'tech',
+      {
+        mono: [
+          'nextjs-icon',
+          'github-icon',
+          'shadcnui',
+          'codex',
+          'express',
+          'prisma',
+          'vercel-icon',
+        ].includes(slug),
+        vivid: [
+          'redux',
+          'bootstrap',
+          'postgresql',
+          'razorpay',
+          'mysql-icon',
+          'css-3',
+          'sql',
+          'shipping',
+          'api',
+        ].includes(slug),
+      },
+    ]}
+    src={'/icons/' + slug + '.svg'}
+    width="36"
+    height="36"
+    loading="lazy"
+    title={label ? name : undefined}
+    alt={label ? name : ''}
+  />
+)}

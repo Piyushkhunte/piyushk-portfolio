@@ -1,0 +1,91 @@
+---
+import Tech from './Tech.astro';
+import { projects } from '../content';
+import { ArrowUpRight, Plus, ArrowLeft, ArrowRight } from '@lucide/astro';
+---
+
+<section id="projects" class="block soft">
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="heading">
+      <h2>
+        Selected projects<span>.</span>
+      </h2>
+      <button class="link expansion" aria-controls="project-cards" aria-expanded="false">
+        <span>
+          See All Projects <ArrowRight size={18} />
+        </span>
+        <span>
+          <ArrowLeft size={18} /> Back
+        </span>
+      </button>
+    </div>
+    <div class="cards" id="project-cards">
+      {projects.map((item, i) => (
+        <article class="project" data-extra={i > 4 ? '' : undefined}>
+          <div class={'visual ' + item.id}>
+            <img src={'/images/' + item.id + '.webp'} alt={item.imageAlt} loading="lazy" />
+          </div>
+          <div class="project-text">
+            <p class="tag">{item.type}</p>
+            <h3>{item.title}</h3>
+            <p>{item.summary}</p>
+            <div class="project-tools">
+              {item.stack.map((name) => (
+                <Tech name={name} label />
+              ))}
+            </div>
+            <button
+              class="project-open link"
+              aria-haspopup="dialog"
+              aria-controls={'detail-' + item.id}
+              aria-label={'View Project — ' + item.title}
+            >
+              View Project{' '}
+              <span>
+                <Plus size={21} />
+              </span>
+            </button>
+          </div>
+          <dialog id={'detail-' + item.id} aria-labelledby={'title-' + item.id}>
+            <form method="dialog">
+              <button class="back" autofocus>
+                <ArrowLeft size={17} /> Back
+              </button>
+            </form>
+            <div class="dialog-body">
+              <p class="tag">{item.type}</p>
+              <h3 id={'title-' + item.id}>{item.title}</h3>
+              <p>{item.body}</p>
+              <ul>
+                {item.notes.map((text) => (
+                  <li>{text}</li>
+                ))}
+              </ul>
+              <div class="stack">
+                {item.stack.map((tool) => (
+                  <span>
+                    <Tech name={tool} />
+                    {tool}
+                  </span>
+                ))}
+              </div>
+              <div class="actions">
+                {item.actions.map((action, index) => (
+                  <a
+                    class={'button ' + (index ? 'outline' : 'primary')}
+                    href={action.url}
+                    target={action.url.startsWith('http') ? '_blank' : undefined}
+                    rel="noopener noreferrer"
+                  >
+                    {action.label} <ArrowUpRight size={17} />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </dialog>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

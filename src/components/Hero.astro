@@ -1,0 +1,49 @@
+---
+import { ArrowDown, ArrowUpRight, ChevronDown, MapPin, RotateCcw } from '@lucide/astro';
+import Socials from './Socials.astro';
+---
+
+<section id="home" class="hero" aria-labelledby="name">
+  <noscript>
+    <img class="still" src="/images/spiral.webp" alt="" />
+  </noscript>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <button
+    type="button"
+    class="orbit"
+    aria-label="Scatter stars. Drag or use the arrow keys to rotate the spiral."
+    aria-describedby="star-guide"
+  ></button>
+  <span class="sr-only" id="star-guide">
+    Move through the stars to scatter them. They regroup when you stop. Press Enter or Space to
+    scatter the whole spiral.
+  </span>
+  <h1 id="name">
+    <span>Piyush</span> <span>Khunte</span>
+  </h1>
+  <div class="intro">
+    <div class="identity">
+      <p class="role">Full Stack Developer</p>
+      <p class="location">
+        <MapPin size={16} strokeWidth={1.7} /> Pune, India
+      </p>
+    </div>
+    <div class="buttons">
+      <a class="button primary" href="#projects">
+        View Projects <ArrowDown size={17} />
+      </a>
+      <a class="button outline" href="#contact">
+        Let's Connect <ArrowUpRight size={17} />
+      </a>
+    </div>
+  </div>
+  <div class="space-footer">
+    <Socials />
+    <a class="scroll" aria-label="Scroll to About" href="#about">
+      <ChevronDown size={24} />
+    </a>
+    <button id="replay" aria-label="Replay spiral animation" title="Replay spiral animation">
+      <RotateCcw size={21} />
+    </button>
+  </div>
+</section>
